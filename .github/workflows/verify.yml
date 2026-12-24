@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   verify:
+    outputs:
+      digest: ${{ steps.export.outputs.digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     steps:
@@ -29,3 +31,73 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
       - name: Check sources and targets, compile all 1011 modules and audit the statements and replay
         run: python3 -u verify.py --jobs 3
+      - name: Export only proof terms and assemble the upstream records
+        id: export
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 65520
+          folder="$RUNNER_TEMP/transfer"
+          mkdir "$folder"
+          python3 -IB -u bundle/replay.py send --case 821 --mathlib "$PWD/.work/mathlib" \
+            --objects "$PWD/.work/objects" --packet "$folder/821.lpr"
+          python3 -IB bundle/record821.py produce --packet-dir "$folder" --run "$GITHUB_RUN_ID"
+          digest=$(sha256sum "$folder/821.lpr" | cut -d ' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Temporary review input without project object files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unverified-terms-821
+          path: ${{ runner.temp }}/transfer/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+  receive:
+    name: Recheck all six targets without the proof project
+    runs-on: ubuntu-24.04
+    needs: verify
+    timeout-minutes: 150
+    steps:
+      - name: Check out verification scripts
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux x86-64 release of Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=lean-4.34.1-linux.tar.zst
+          curl --retry 4 -fsSL --max-time 1200 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.34.1/$archive"
+          echo "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  $archive" | sha256sum --check
+          tar --zstd -xf "$archive"
+          rm -- "$archive"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check controlled failures against the pinned kernel
+        run: python3 -IB -u bundle/controls.py
+      - name: Fetch and check the receiver's own library
+        run: python3 -IB -u bundle/library.py --case 821 --mode cache --mathlib "$RUNNER_TEMP/receiver-lib"
+      - name: Download the inert transfer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unverified-terms-821
+          path: ${{ runner.temp }}/incoming
+      - name: Replay reachable declarations in an empty kernel and check fixed statements
+        env:
+          SHA: ${{ needs.verify.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 65520
+          folder="$RUNNER_TEMP/incoming"
+          python3 -IB -u bundle/replay.py check --case 821 --mathlib "$RUNNER_TEMP/receiver-lib" \
+            --packet "$folder/821.lpr" --sha256 "$SHA" | tee "$folder/receiver.txt"
+          python3 -IB bundle/record821.py receive --packet-dir "$folder" --run "$GITHUB_RUN_ID"
+      - name: Publish the checked term file, provenance record and receiver log
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-terms-821
+          path: ${{ runner.temp }}/incoming/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6

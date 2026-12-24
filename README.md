@@ -30,3 +30,19 @@ For just the input and target checks, use `python3 verify.py --sources-only` in 
 ## Verification credit
 
 Javi Lopez coordinated this check. OpenAI Codex (GPT-6) prepared the verification files and automated tests. The original authors retain full credit for the mathematical result and its formalization. This is a reproducibility check, with no claim to a first solution or to human peer review.
+
+## Additional proof-term check
+
+After the full build, the workflow exports proof terms from the six roots and sends the data to a second runner. That runner obtains its own copy of the pinned libraries, elaborates [the target propositions](bundle/targets/Expected821.lean) independently and checks the reachable declarations in an empty kernel. It receives no proof-project object files. The extra check is complete only if the second job ends successfully. The temporary transfer artifact is unverified. The final artifact, when present, is named `verified-terms-821` and includes the packet, attribution, manifest and receiver log.
+
+To repeat just the latter check on Lean 4.34.1, extract the final artifact outside the checkout. Use the SHA-256 printed by the producer in the public run. Replace the three paths and digest below. The library preparation requires an unused destination.
+
+```sh
+python3 -IB bundle/library.py --case 821 --mode cache --mathlib /path/to/clean-library
+python3 -IB bundle/replay.py check --case 821 --mathlib /path/to/clean-library \
+  --packet /path/to/821.lpr --sha256 DIGEST_FROM_BUILD
+```
+
+The paper and solution are OpenAI's. Yao Xu supplied the formalization. See the [companion files](bundle/notices821/PROVENANCE.md) for all sources and conversion details.
+
+See [the checker](bundle/README.md), [trust assumptions](bundle/README.md#trust-boundary) and [input format](bundle/FORMAT.md). Javi Lopez coordinated this additional check, prepared with OpenAI Codex (GPT-6). It uses the same Lean kernel as the source audit.

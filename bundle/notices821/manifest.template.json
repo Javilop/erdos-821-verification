@@ -1,0 +1,105 @@
+{
+  "description": "Record template for an independently checked Erdős 821 packet. Complete the null fields before use.",
+  "problem": 821,
+  "catalogue_id": "JSP-000677",
+  "packet": {
+    "format": "LPR1",
+    "filename": "821.lpr",
+    "bytes": null,
+    "sha256": null
+  },
+  "review": {
+    "repository": "https://github.com/Javilop/erdos-821-verification",
+    "commit": "373af79be40d0bc4ab85dfb090406a5a59907c30",
+    "file_sha256": {
+      "sources.sha256": "ab4ac1811b6f8bcb73b62557f811d95d6ca3224ef4771edb153793584c84d714",
+      "project.json": "9c83c0c82311896ebca7fa5719f08550e60265b287deabc1feb0a8df6a203d8c",
+      "Review821.lean": "6f4a629934e793cb16f18c76f2c7430da1bfce7bc69b32ad0575386a8988aecf",
+      "reports.json": "d64db10995f8e3e223ff524f5eec06cf9057dacb56da64fbfb1632196c3a3c68"
+    },
+    "source_build_record": null,
+    "review_additions_license": null
+  },
+  "receiver": {
+    "repository": null,
+    "commit": null,
+    "target_file": "targets/Expected821.lean",
+    "target_sha256": "887d64abea6460709e1eed08cf2e4b9b984f01dce65570c169bd538dc2033f73",
+    "checker_sha256": "b7b6036f9adc50a48547ad1fa1e30121b0bb43feaf97134c8168ab5b6727cbf6",
+    "driver_sha256": "96297d7b8a6330cfc519f1e33f44220cab7c07dab42c864213e53d17616770ed",
+    "exporter_sha256": "9cb0ade3a2ace3687cc9daa1b5e975e22818dd01ed750e923be47619257947df",
+    "log_sha256": null,
+    "kernel": "Lean 4.34.1",
+    "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "roots": {
+      "Erdos821.Final.supply": "Expected.supply",
+      "Erdos821.Final.statement": "Expected.target",
+      "Erdos821.erdos_821": "Expected.target",
+      "Review821.target": "Expected.target",
+      "Review821.explicit_of_infinite": "Expected.transfer",
+      "Review821.positive_witnesses": "Expected.positive"
+    }
+  },
+  "source_module_counts": {
+    "Erdos821": 937,
+    "OAI": 72,
+    "PrimeNumberTheoremAnd": 2
+  },
+  "upstream": {
+    "math": {
+      "author": "OpenAI",
+      "paper": "Weighted dilation graphs, smooth shifted primes and totient fibers",
+      "theorems": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    "formalization": {
+      "author": "Yao Xu",
+      "version": "v1.0.0",
+      "repository": "https://github.com/cadamcat/totient-fibers-lean4",
+      "commit": "dfce35707a67fce7362cb2bd95af8b80a0b0373e",
+      "license": "Apache-2.0",
+      "notice": "NOTICE"
+    },
+    "support": {
+      "repository": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "license": "Apache-2.0",
+      "patch": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch",
+      "patch_sha256": "0890432340c0025973bcfe070b634355fa366cc831595f68526e4c73c8903d82"
+    },
+    "patched_project": {
+      "repository": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git",
+      "commit": "c39a751132c88b6e8080b74c74023fd95b3d8be0",
+      "license": "Apache-2.0",
+      "patch_added_files_sha256": {
+        "PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean": "a7df60d3653cb8660b82aeae4d2aaa7145dc824ee643b4741e315bcc674ec4cc",
+        "PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean": "37b0afe031bec4dea9fe77843b63ba2274c1718510c3e7b52678380bcbb9ae01"
+      }
+    },
+    "formal_conjectures": {
+      "author": "The Formal Conjectures Authors",
+      "license": "Apache-2.0",
+      "xu_commit": "317647fa3fc24ae900a50382186da1d22e4ea398",
+      "review_commit": "5f2098d5aa4410777edbbc2d49b5b8671eec7835",
+      "review_file_sha256": "4b78da4cbe3615af74b1ff2046b996d6ef8e4ff25f20ade1d40447f3ac288800"
+    }
+  },
+  "companion_sha256": {
+    "AUTHORS.md": "1c4b112aff248df70ecf040e98403b95e7dde09d2aa1941e043b40dad948d035",
+    "CITATION-PNT.cff": "5017f204d772bda59aaa29c7c7b038692802f5ec7e6c456c2bd5939ce9d7ff1a",
+    "CITATION-XU.cff": "4ce7ac333ef29f58806f91497c3e7a0514125c790442f684156ba32395da5220",
+    "LICENSE-OPENAI-PNT": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LICENSE-XU-FC": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "NOTICE": "a6be8947c90ee91ea44f7f628a37cbc69bbe36682feb0332bfa4c71eb838512a",
+    "PROVENANCE.md": "c0b6ec51219f6d47f9fddf54c7626080afd8ef4bc2f4f3527dadd4d1751047dc",
+    "THIRD_PARTY.md": "be49a25cc6348c05e6627fb04e9a946c3fa165385f04d8d25efc24671924d84d"
+  }
+}

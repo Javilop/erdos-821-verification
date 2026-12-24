@@ -1,0 +1,24 @@
+/-
+NEGATIVE FIXTURE. A deliberately broken definition with an extra field of
+type False makes the claimed consequence vacuous. The recipient must reject
+this packet when applying Expected.expand to the reconstructed constructor.
+-/
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Data.Nat.Factorial.Basic
+
+set_option autoImplicit false
+namespace BlockATG
+
+structure Ratios.Representation (N a b k : ℕ) : Prop where
+  bound : 2 ≤ k
+  first : k ≤ a
+  disjoint : a + k ≤ b
+  quotient : b.descFactorial k = N * a.descFactorial k
+  impossible : False
+
+theorem large_lengths :
+    ∃ K : ℕ, ∀ p : ℕ, p.Prime → ∀ t a b k : ℕ,
+      K ≤ k → ¬ Ratios.Representation (p^t) a b k :=
+  ⟨0, fun _ _ _ _ _ _ _ h => h.impossible⟩
+
+end BlockATG

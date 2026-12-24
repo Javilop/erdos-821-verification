@@ -59,7 +59,7 @@ def compile_file(name, folder):
     (LOGS / f"{name}.log").write_text(proc.stdout, encoding="utf-8")
     if proc.returncode or not obj.is_file():
         raise RuntimeError(f"Compilation failed in {name} (exit {proc.returncode})\n{proc.stdout[-18000:]}")
-    check("declaration uses 'sorry'" not in proc.stdout, "Placeholder in " + name)
+    check(not re.search(r"declaration uses ['`]sorry['`]", proc.stdout), "Placeholder in " + name)
     return proc.stdout
 
 

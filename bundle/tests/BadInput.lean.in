@@ -1,0 +1,10 @@
+/- Negative fixtures. Never imported by the recipient. -/
+import Init
+namespace Demo
+axiom fictitious : False
+theorem bad : False := fictitious
+theorem hole : False := by sorry
+
+opaque hidden : False := by sorry
+theorem hiddenHole : False := hidden
+end Demo
