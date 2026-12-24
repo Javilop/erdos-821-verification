@@ -1,0 +1,31 @@
+name: Verify Erdos 821 from Yao Xu’s formalization
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: Check out verification scripts
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux x86-64 release of Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=lean-4.34.1-linux.tar.zst
+          curl --retry 4 -fsSL --max-time 1200 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.34.1/$archive"
+          echo "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  $archive" | sha256sum --check
+          tar --zstd -xf "$archive"
+          rm -- "$archive"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check sources and targets, compile all 1011 modules and audit the statements and replay
+        run: python3 -u verify.py --jobs 3

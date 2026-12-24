@@ -1,0 +1,70 @@
+{
+  "source": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "entry": "Erdos821.Theorem",
+  "extra": [],
+  "author": {
+    "url": "https://github.com/cadamcat/totient-fibers-lean4",
+    "rev": "dfce35707a67fce7362cb2bd95af8b80a0b0373e",
+    "prefix": "Erdos821"
+  },
+  "adapters": [
+    "Review821"
+  ],
+  "packages": [
+    "PrimeNumberTheoremAnd"
+  ],
+  "meta": [
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.lean",
+    "patches/PrimeNumberTheoremAnd-lean4341.patch"
+  ],
+  "modules": 1011,
+  "mathlib_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Group.Submonoid.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Field.GeomSum",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Analysis.Asymptotics.Lemmas",
+    "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SumIntegralComparisons",
+    "Mathlib.Data.Finset.Preimage",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Int.CardIntervalMod",
+    "Mathlib.Data.List.FinRange",
+    "Mathlib.Data.Nat.Dist",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Nat.Prime.Basic",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Data.ZMod.QuotientRing",
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.DiophantineApproximation.Basic",
+    "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
+    "Mathlib.NumberTheory.EulerProduct.ExpLog",
+    "Mathlib.NumberTheory.Harmonic.Bounds",
+    "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+    "Mathlib.NumberTheory.Harmonic.GammaDeriv",
+    "Mathlib.NumberTheory.LSeries.PrimesInAP",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.MulChar.Lemmas",
+    "Mathlib.Order.Filter.AtTopBot.Finset",
+    "Mathlib.Tactic"
+  ]
+}
